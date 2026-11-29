@@ -48,7 +48,7 @@ export const ui = {
     needs: ['Weekly home watch', 'Mail & package handling', 'Letting vendors in', 'Vacant listing care', 'Pre-sale preparation & staging', 'Selling my home', 'Estate or probate property', 'Renovation or rebuild oversight', 'Something else'],
     fServices: 'Services', fWho: 'Who we serve', fAreas: 'Areas', fCompany: 'Company',
     company: [['about', 'About us'], ['how-it-works', 'How it works'], ['pricing', 'Pricing'], ['partners', 'Partner program'], ['referral', 'Refer a friend'], ['careers', 'Careers'], ['faq', 'FAQ'], ['contact', 'Contact'], ['login', 'Client login']],
-    notSecurity: 'Mansionly provides home watch, concierge and coordination services. We are not a security, alarm or guard company. Real estate services are provided by a licensed California real estate salesperson under their supervising broker. Legal services are provided only by independent licensed attorneys.',
+    notSecurity: 'Mansionly provides home watch, concierge and coordination services. We are not a security, alarm, guard or insurance company and do not guarantee the safety of your property: our reports document the condition we observe at the time of each visit. Real estate services are provided by a licensed California real estate salesperson under their supervising broker. Legal services are provided only by independent licensed attorneys.',
     privacy: 'Privacy', terms: 'Terms', lang: 'ES', langLabel: 'Ver en español',
   },
   es: {
@@ -61,7 +61,7 @@ export const ui = {
     needs: ['Vigilancia semanal de la casa', 'Correo y paquetes', 'Dar acceso a proveedores', 'Casa vacía en venta', 'Preparación para la venta', 'Vender mi casa', 'Propiedad en sucesión (probate)', 'Supervisión de remodelación', 'Otra cosa'],
     fServices: 'Servicios', fWho: 'Para quién', fAreas: 'Zonas', fCompany: 'Empresa',
     company: [['es/sobre-nosotros', 'Nosotros'], ['es/precios', 'Precios'], ['es/socios', 'Programa de socios'], ['es/preguntas-frecuentes', 'Preguntas frecuentes'], ['es/contacto', 'Contacto'], ['login', 'Acceso clientes']],
-    notSecurity: 'Mansionly ofrece vigilancia de casas, conserjería y coordinación. No somos una empresa de seguridad, alarmas ni guardias. Los servicios inmobiliarios los presta un agente con licencia de California bajo su corredor supervisor. Los servicios legales los prestan solo abogados independientes con licencia.',
+    notSecurity: 'Mansionly ofrece vigilancia de casas, conserjería y coordinación. No somos una empresa de seguridad, alarmas, guardias ni seguros y no garantizamos la seguridad de su propiedad: nuestros informes documentan lo que observamos en el momento de cada visita. Los servicios inmobiliarios los presta un agente con licencia de California bajo su corredor supervisor. Los servicios legales los prestan solo abogados independientes con licencia.',
     privacy: 'Privacidad', terms: 'Términos', lang: 'EN', langLabel: 'View in English',
   },
 };
