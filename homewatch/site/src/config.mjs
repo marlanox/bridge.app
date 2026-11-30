@@ -81,6 +81,8 @@ export const mix = {
     { id: 'poolsup', group: 'pool', price: 39, en: ['Supervise your pool company', 'We check their work, the water and the equipment every visit'], es: ['Supervisión de su empresa de piscina', 'Revisamos su trabajo, el agua y el equipo en cada visita'] },
     { id: 'lawn', price: 189, en: ['Weekly gardener', 'Mow, edge, blow, hedges and beds'], es: ['Jardinero semanal', 'Corte, bordes, soplado, setos y canteros'] },
     { id: 'clean', price: 280, en: ['Monthly cleaning', 'Homes up to 3,000 sq ft; larger homes quoted'], es: ['Limpieza mensual', 'Casas de hasta 3,000 pies²; casas más grandes con presupuesto'] },
+    { id: 'lights', price: 29, en: ['Lived-in lighting', 'Smart bulbs switch on and off every day; you or we control them in the app'], es: ['Luces de casa habitada', 'Bombillas inteligentes que se encienden y apagan cada día desde la app'] },
+    { id: 'cams', price: 39, en: ['Cameras on your phone', 'Per camera; cellular cameras with their own SIM if there is no internet'], es: ['Cámaras en su teléfono', 'Por cámara; cámaras con SIM propia si no hay internet'] },
     { id: 'code', price: 29, en: ['City code & fire-clearance watch', 'Brush, branches over sidewalks, dead lawn'], es: ['Normas de la ciudad y despeje contra incendios', 'Maleza, ramas sobre la acera, césped seco'] },
     { id: 'keys', price: 49, en: ['Key holding & 24/7 response', 'We go when the alarm or a neighbor calls'], es: ['Custodia de llaves y respuesta 24/7', 'Vamos cuando suena la alarma o llama un vecino'] },
   ],
