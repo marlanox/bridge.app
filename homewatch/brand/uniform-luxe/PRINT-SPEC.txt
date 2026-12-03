@@ -19,3 +19,7 @@ COLORS
 
 METHOD
   Back: screen print or DTF. For a premium look, ask for metallic gold ink or gold foil on the gold parts.
+
+VARIANT B (gold "m")
+  mansionly-luxe-back-12in-gold-m.pdf — gold shield, gold "m", gold period, white "ansionly", gold tagline.
+  mansionly-luxe-chest-monogram-gold.pdf — chest monogram: gold shield + "m.", 2.25 in wide.
