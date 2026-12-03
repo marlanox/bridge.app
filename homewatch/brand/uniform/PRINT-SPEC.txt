@@ -1,0 +1,24 @@
+MANSIONLY — UNIFORM PRINT SPEC (black polo shirts)
+
+All files are 100% vector: every letter is converted to outlines. No fonts, no images inside.
+Use the PDF or SVG files. Do not use PNG files for print.
+
+BACK (full logo)
+  File: mansionly-back-2color-with-tagline.pdf  (recommended)
+        or mansionly-back-1color-white-with-tagline.pdf (one color, cheaper)
+  Width: 11 in (adult S–XL). 10 in for XS/S if needed.
+  Position: centered, top of logo 4–5 in below the collar seam.
+
+FRONT (left chest)
+  File: mansionly-chest-shield-white.pdf
+  Size: 1.25 in wide. Position: wearer's left chest, about 7–8 in below the shoulder seam.
+
+COLORS
+  White  #FFFFFF   (shield, "m", period)
+  Sky    #A3B7D6   (letters "ansionly" and tagline)  ~ Pantone 543 C or closest
+  Gold   #C6A867   (optional gold version)           ~ Pantone 4515 C or metallic gold
+  Navy   #0F2747   (logo for light fabric)            ~ Pantone 2767 C
+
+METHOD
+  Screen print or DTF for the back (crisp edges). Embroidery works for the chest shield.
+  Shirts: black pique polo, e.g. Port Authority K500 or Nike Dri-FIT polo.
