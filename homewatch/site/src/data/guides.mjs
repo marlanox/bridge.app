@@ -6,15 +6,15 @@ export const guides = [
     description: 'Home watch explained: what a home watch company does, what it does not do, how often visits happen, what it costs and who needs it.',
     h1: 'What is home watch?', minutes: 5, related: ['home-watch', 'home-watch-vs-property-management', 'home-watch-cost-los-angeles'],
     body: [
-      ['The short answer', ['Home watch is a scheduled visual inspection of a home while the owner is away. A trained person visits on a fixed schedule, checks the outside (and the inside, if you give them a key) for problems, and reports back with photos. If something is wrong, they contact the owner and, with approval, the right vendor.', 'It is not cleaning, not property management and not security. It is a set of trained eyes that notices problems early, while they are still cheap.']],
+      ['The short answer', ['Home watch is a scheduled visual check of a home while the owner is away. The same person visits on a fixed schedule, checks the outside (and the inside, if you give them a key) for problems, and reports back with photos. If something is wrong, they contact the owner and, with approval, the right vendor.', 'It is not cleaning, not property management and not security. It is not a guard service. It is a set of trained eyes that notices problems early, while they are still cheap.']],
       ['What a home watch visit includes', [['Exterior: roof line, gutters, windows, doors, fences, gates and landscaping', 'Entry: locks, signs of forced entry or someone living there', 'Interior: ceilings, walls and floors for leaks or stains; pests and odors', 'Systems: running water, toilets, water heater, HVAC, refrigerator', 'Mail and packages removed so the home does not look empty', 'A dated report with photos']]],
       ['Who uses home watch', ['Second-home owners, people who travel for months, families of seniors who moved to care, executors of estates, sellers of vacant homes, and owners rebuilding after a disaster. In short: anyone whose home is empty for more than a week or two at a time.']],
       ['Why it matters', ['Most damage in empty homes is slow: a dripping supply line, a failed AC in summer, a roof leak after the first storm. Found in a week, these are small repairs. Found in two months, they become mold remediation, new floors and insurance disputes. Many insurance policies also limit coverage once a home has been vacant for 30 to 60 days, which makes documented visits even more important.']],
-      ['How to choose a company', [['Bonded and insured, with proof on request', 'Photo reports after every visit, not just a checklist', 'Clear emergency procedure and a 24/7 contact', 'The same inspector on most visits', 'Clear monthly pricing with no long contract']]],
+      ['How to choose a company', [['Photo reports after every visit, not just a checklist', 'A clear emergency procedure and a 24/7 contact for clients', 'The same person on most visits', 'Clear monthly pricing with no long contract', 'A plain statement of what they do not do, including guards and alarm monitoring']]],
     ],
   },
   {
-    slug: 'home-watch-cost-los-angeles', title: 'How Much Does Home Watch Cost in Los Angeles? (2026 Prices)',
+    slug: 'home-watch-cost-los-angeles', title: 'Home Watch Cost in Los Angeles (2026)',
     description: 'Real home watch prices for Los Angeles in 2026: biweekly, weekly and twice-weekly plans, add-on costs and what drives the price.',
     h1: 'How much does home watch cost in Los Angeles?', minutes: 4, related: ['what-is-home-watch', 'vacant-home-insurance-california'],
     body: [
@@ -25,7 +25,7 @@ export const guides = [
     ],
   },
   {
-    slug: 'home-watch-vs-property-management', title: 'Home Watch vs Property Management: Which Do You Need?',
+    slug: 'home-watch-vs-property-management', title: 'Home Watch vs Property Management',
     description: 'Home watch and property management are different services. Learn which one fits an owner-occupied second home, a vacant home or a rental.',
     h1: 'Home watch vs property management', minutes: 4, related: ['what-is-home-watch', 'home-watch-cost-los-angeles'],
     body: [
@@ -36,8 +36,8 @@ export const guides = [
     ],
   },
   {
-    slug: 'vacant-home-insurance-california', title: 'Vacant Home Insurance in California: The 30 and 60 Day Rules',
-    description: 'Why your homeowner’s policy may not cover a vacant home, what the 30 and 60 day vacancy clauses mean and how documented inspections help.',
+    slug: 'vacant-home-insurance-california', title: 'Vacant Home Insurance in California',
+    description: 'Why a homeowner’s policy may not cover a vacant home, what the 30 and 60 day vacancy clauses mean, and how a dated visit report helps.',
     h1: 'Vacant home insurance in California', minutes: 5, related: ['what-is-home-watch', 'prevent-squatters-california'],
     body: [
       ['The clause most owners never read', ['Many standard homeowner policies limit coverage when a home has been vacant for a set number of consecutive days, often 30 or 60. After that, claims for vandalism, glass breakage, theft or water damage may be reduced or denied. Every policy is different, so read yours or ask your broker.']],
@@ -47,7 +47,7 @@ export const guides = [
     ],
   },
   {
-    slug: 'prevent-squatters-california', title: 'How to Prevent Squatters in a Vacant California Home',
+    slug: 'prevent-squatters-california', title: 'Prevent Squatters in a Vacant California Home',
     description: 'Squatters target empty homes. Practical steps to prevent squatting in California, what to do if it happens and why speed matters.',
     h1: 'How to prevent squatters in California', minutes: 5, related: ['vacant-home-checklist', 'vacant-home-insurance-california'],
     body: [
@@ -60,7 +60,7 @@ export const guides = [
   },
   {
     slug: 'vacant-home-checklist', title: 'Leaving Your Home Empty? The Complete Checklist',
-    description: 'A practical checklist before leaving a home empty for weeks or months: water, power, HVAC, security, mail, insurance and who to call.',
+    description: 'A practical checklist before leaving a home empty for weeks or months: water, power, HVAC, locks, mail and who to call.',
     h1: 'Leaving your home empty: the checklist', minutes: 6, related: ['preparing-home-for-long-trip', 'mail-while-away'],
     body: [
       ['Water', [['Turn off the main water valve, or install a smart shut-off valve', 'Turn the water heater to vacation mode', 'Check supply lines under sinks and behind toilets and the washer']]],
@@ -71,7 +71,7 @@ export const guides = [
     ],
   },
   {
-    slug: 'brush-clearance-absent-owners', title: 'LA Brush Clearance Rules for Owners Who Live Elsewhere',
+    slug: 'brush-clearance-absent-owners', title: 'LA Brush Clearance Rules for Absent Owners',
     description: 'If your Los Angeles home is in a fire hazard zone, LAFD expects brush clearance every year. What is required, when and how to manage it remotely.',
     h1: 'Brush clearance in Los Angeles for absent owners', minutes: 4, related: ['vacant-home-checklist', 'after-wildfire-rebuild-checklist'],
     body: [
@@ -81,7 +81,7 @@ export const guides = [
     ],
   },
   {
-    slug: 'probate-house-care', title: 'Who Looks After the House During Probate in California?',
+    slug: 'probate-house-care', title: 'House Care During Probate in California',
     description: 'During probate, the executor is responsible for protecting the estate’s real property. Practical steps for insuring, securing and maintaining the house.',
     h1: 'Who looks after the house during probate?', minutes: 5, related: ['selling-home-from-out-of-state', 'vacant-home-insurance-california'],
     body: [
@@ -92,7 +92,7 @@ export const guides = [
     ],
   },
   {
-    slug: 'selling-home-from-out-of-state', title: 'Selling a Los Angeles Home From Out of State: Step by Step',
+    slug: 'selling-home-from-out-of-state', title: 'Selling a Los Angeles Home From Out of State',
     description: 'How to sell a house in Los Angeles while living elsewhere: preparation, staging, showings, signing, and who handles the house in the meantime.',
     h1: 'Selling your LA home from out of state', minutes: 5, related: ['probate-house-care', 'vacant-home-checklist'],
     body: [
@@ -103,7 +103,7 @@ export const guides = [
     ],
   },
   {
-    slug: 'mail-while-away', title: 'What to Do With Your Mail When You Are Away for Months',
+    slug: 'mail-while-away', title: 'Mail While You Are Away for Months',
     description: 'USPS hold, forwarding or a mail scanning service? The options for handling mail during a long absence, and the risks of each.',
     h1: 'Handling mail while you are away for months', minutes: 3, related: ['vacant-home-checklist', 'preparing-home-for-long-trip'],
     body: [
@@ -122,13 +122,13 @@ export const guides = [
     ],
   },
   {
-    slug: 'after-wildfire-rebuild-checklist', title: 'Rebuilding After a Los Angeles Wildfire: An Owner’s Checklist',
+    slug: 'after-wildfire-rebuild-checklist', title: 'Rebuilding After a Los Angeles Wildfire',
     description: 'For owners rebuilding after the Palisades or Eaton fires: documentation, insurance, contractors, permits and how to keep the project on track from afar.',
     h1: 'Rebuilding after a wildfire: owner’s checklist', minutes: 6, related: ['brush-clearance-absent-owners', 'vacant-home-insurance-california'],
     body: [
       ['Keep the paper trail', [['Photograph the site regularly, from the same spots', 'Save every email with your insurer and contractor', 'Track Additional Living Expense and dwelling payments against invoices']]],
       ['Choose and manage the contractor', [['Check the contractor’s license with the California CSLB', 'Agree a payment schedule tied to completed milestones', 'Have someone independent visit the site weekly']]],
-      ['Protect the site', [['Fencing and locked storage for materials', 'Erosion control before the rainy season', 'A local contact for inspectors and neighbors']]],
+      ['Look after the site', [['Fencing and locked storage for materials', 'Erosion control before the rainy season', 'A local contact for city inspectors and neighbors']]],
       ['If the home survived', ['Standing homes in burn areas still face ash, smoke residue, water intrusion and break-ins. Treat them as vacant homes: weekly checks, documented condition and early cleaning.']],
     ],
   },

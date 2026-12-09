@@ -20,7 +20,7 @@ export const audiences = [
   },
   {
     slug: 'entertainment-professionals', name: 'Film, music & touring professionals',
-    title: 'Home Watch for Actors, Crews & Touring Musicians in Los Angeles',
+    title: 'Home Watch for Film & Touring Professionals | LA',
     description: 'On location for months or on tour? Discreet home watch with NDA on request, mail handling and vendor access for entertainment professionals.',
     h1: 'On location for months. Home stays exactly as you left it.',
     lead: 'Shoots and tours do not run on a fixed calendar. We adjust to your schedule, work discreetly and sign an NDA on request.',
@@ -29,7 +29,7 @@ export const audiences = [
   },
   {
     slug: 'realtors', name: 'Realtors & listing agents',
-    title: 'Vacant Listing Care & Home Watch Partner Program for Realtors | LA',
+    title: 'Home Watch Partner Program for Realtors | Mansionly',
     description: 'Keep vacant listings show-ready and protected. Reports shared with you and your seller. Partner perks for Los Angeles real estate agents.',
     h1: 'Your vacant listings, show-ready and protected.',
     lead: 'Vacant listings are a liability: dust, dead bugs, squatters, damaged lockboxes. We take care of the home, you take care of the sale, and your seller sees both.',
@@ -39,7 +39,7 @@ export const audiences = [
   },
   {
     slug: 'estate-probate-attorneys', name: 'Estate & probate attorneys',
-    title: 'Property Care for Probate & Trust Administration | For Attorneys',
+    title: 'Probate Property Care for Attorneys | Mansionly',
     description: 'Give your clients a neutral, documented caretaker for estate property. Dated reports ready for accountings, shared with executors and heirs.',
     h1: 'The estate’s house, documented and cared for.',
     lead: 'Real property is often the largest asset in an estate and the one heirs fight over. Our dated, shared reports protect your client, the fiduciary and you.',
@@ -58,8 +58,8 @@ export const audiences = [
   },
   {
     slug: 'family-law-attorneys', name: 'Family law & divorce',
-    title: 'Neutral Home Care During Divorce | For Family Law Attorneys LA',
-    description: 'When a family home is vacant during divorce, a neutral caretaker with shared reports avoids disputes. Trusted by both sides.',
+    title: 'Home Care During Divorce for Attorneys | Mansionly',
+    description: 'When a family home is vacant during a divorce, shared dated reports give both sides the same record.',
     h1: 'A neutral caretaker for the family home.',
     lead: 'When neither spouse lives in the house during a divorce, someone has to look after it. Both sides can trust a neutral third party with shared, dated reports.',
     pains: ['Accusations about removed property', 'A house losing value while empty', 'Preparing the home for a court-ordered sale'],
@@ -68,8 +68,8 @@ export const audiences = [
   },
   {
     slug: 'insurance-agents', name: 'Insurance agents & brokers',
-    title: 'Vacant Home Inspections for Insurance Agents & Brokers | California',
-    description: 'Clients with vacant or seasonal homes? Refer them for documented weekly inspections that help keep coverage and support claims.',
+    title: 'Vacant Home Reports for Insurance Brokers | Mansionly',
+    description: 'Clients with vacant or seasonal homes can get documented weekly visits and dated reports to share with you.',
     h1: 'Help your clients keep coverage on a vacant home.',
     lead: 'Vacancy clauses catch homeowners by surprise. Our documented visits give your clients a practical way to meet inspection conditions, and give you claim-ready records.',
     pains: ['Claims denied because of vacancy', 'No record of the home’s condition', 'Water damage found weeks late'],
@@ -78,16 +78,16 @@ export const audiences = [
   },
   {
     slug: 'wildfire-rebuild', name: 'Owners rebuilding after fires',
-    title: 'Help for Homeowners Rebuilding After the LA Fires | Rebuild Oversight',
+    title: 'Home Watch for LA Fire Rebuilds | Mansionly',
     description: 'Rebuilding after the Palisades or Eaton fire while living elsewhere? Weekly site visits, contractor meetings, permits and insurance documentation.',
     h1: 'Rebuilding takes years. You do not have to be there every week.',
-    lead: 'Thousands of Los Angeles families are rebuilding while renting somewhere else. We visit the site every week, meet the contractor and inspectors, and keep the insurance paper trail complete.',
+    lead: 'Owners rebuilding after the Palisades or Eaton fire are often living somewhere else. We visit the site every week, meet the contractor and city inspectors, and keep the paper trail in dated photos.',
     pains: ['Contractors who move slower when nobody checks', 'Insurance claims that need constant documentation', 'Theft of materials from open sites'],
     services: ['renovation-oversight', 'power-of-attorney-services', 'insurance-vacancy-inspections', 'landscape-code-compliance'],
   },
   {
     slug: 'seniors-families', name: 'Families of seniors',
-    title: 'Who Looks After Mom’s House? Home Care for Families of Seniors',
+    title: 'Home Care for Families of Seniors | Mansionly',
     description: 'A parent moved to assisted living or is in the hospital? We look after the empty home, the mail and the bills, and help when it is time to sell.',
     h1: 'Mom moved to assisted living. Her house still needs someone.',
     lead: 'When a parent moves out for care, the family home often sits empty for months. We look after it gently and keep the whole family informed.',

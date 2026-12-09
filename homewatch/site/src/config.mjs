@@ -2,6 +2,7 @@
 export const site = {
   name: 'Mansionly',
   legalName: 'AXELION LLC',
+  owner: 'Marla Blackwood',
   descriptor: 'Home Watch & Estate Services',
   slogan: 'Kept as if you never left.',
   sloganEs: 'Cuidada como si nunca se hubiera ido.',
@@ -22,7 +23,7 @@ export const site = {
   hours: 'Mo-Sa 08:00-19:00',
   hoursText: 'Mon–Sat, 8 am – 7 pm · 24/7 emergency line for clients',
   coverage: 'All of Southern California, from Montecito to La Jolla and Palm Springs',
-  dreLicense: 'DRE #00000000', // the in-house agent's license number; California requires it on real-estate advertising
+  dreLicense: '', // Do not publish a license number until the owner confirms the real California DRE number.
   // Integrations. Leave empty until connected; the site falls back safely.
   supabaseUrl: '',
   supabaseAnonKey: '',
@@ -65,9 +66,9 @@ export const addons = [
 ];
 
 export const offer = {
-  title: 'The Founding 100',
-  text: 'Our first 100 clients lock their monthly rate for 24 months and get the first month at half price.',
-  es: 'Nuestros primeros 100 clientes fijan su tarifa por 24 meses y pagan la mitad el primer mes.',
+  title: 'Founding rate, limited enrollment',
+  text: 'The first month is half price, and the monthly rate is locked for 24 months.',
+  es: 'El primer mes es a mitad de precio y la tarifa mensual queda fija por 24 meses.',
 };
 
 // Build-your-own: pick single services; 3 or more items take 10% off the monthly total.

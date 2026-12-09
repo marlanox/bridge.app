@@ -13,7 +13,7 @@ import { locations } from './src/data/locations.mjs';
 import { guides } from './src/data/guides.mjs';
 import { head, header, footer, makeLinker, canonical, config, CLEAN } from './src/layout.mjs';
 import { homePage } from './src/home.mjs';
-import { servicePage, audiencePage, locationPage, guidePage, servicesHub, areasHub, audiencesHub, guidesHub, pricingPage, corePages, spanishPages, sellPages } from './src/pages.mjs';
+import { servicePage, audiencePage, locationPage, guidePage, servicesHub, areasHub, audiencesHub, guidesHub, pricingPage, corePages, spanishPages, sellPages, landingPages } from './src/pages.mjs';
 
 const root = dirname(fileURLToPath(import.meta.url));
 const out = join(root, process.env.OUT || 'dist');
@@ -28,7 +28,7 @@ const pages = [
   homePage('en'), homePage('es'),
   ...services.map(servicePage), ...audiences.map(audiencePage), ...locations.map(locationPage), ...guides.map(guidePage),
   servicesHub(), areasHub(), audiencesHub(), guidesHub(), pricingPage('en'), pricingPage('es'),
-  ...corePages(), ...spanishPages(), ...sellPages(),
+  ...corePages(), ...spanishPages(), ...sellPages(), ...landingPages(),
 ];
 
 rmSync(out, { recursive: true, force: true });
@@ -56,7 +56,7 @@ ${p.noFooter ? '' : footer({ path: p.path, lang: p.lang })}
 cpSync(join(root, 'assets'), join(out, 'assets'), { recursive: true, filter: (s) => !s.endsWith('.css') });
 
 const indexable = pages.filter((p) => !p.noindex);
-writeFileSync(join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${indexable.map((p) => `<url><loc>${canonical(p.path)}</loc><lastmod>2026-11-19</lastmod><priority>${p.path === 'index' ? '1.0' : p.path.includes('/') ? '0.7' : '0.8'}</priority></url>`).join('\n')}\n</urlset>\n`);
+writeFileSync(join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${indexable.map((p) => `<url><loc>${canonical(p.path)}</loc><lastmod>2026-12-09</lastmod><priority>${p.path === 'index' ? '1.0' : p.path.includes('/') ? '0.7' : '0.8'}</priority></url>`).join('\n')}\n</urlset>\n`);
 writeFileSync(join(out, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /portal\nDisallow: /login\nSitemap: ${site.url}/sitemap.xml\n`);
 // Cloudflare Pages / Netlify headers: long cache for fonts and scripts, security headers for pages.
 writeFileSync(join(out, '_headers'), `/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: SAMEORIGIN\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n`);

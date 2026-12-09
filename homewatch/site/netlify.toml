@@ -1,0 +1,5 @@
+# Read when Netlify's base directory is homewatch/site.
+# Production branch: claude/homewatch-site-branding-pkdiqw.
+[build]
+  command = "CLEAN=1 node build.mjs"
+  publish = "dist"

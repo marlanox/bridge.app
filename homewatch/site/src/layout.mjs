@@ -76,8 +76,11 @@ export const orgSchema = () => ({
   '@type': 'ProfessionalService',
   '@id': site.url + '/#business',
   name: site.name, legalName: site.legalName,
+  founder: { '@type': 'Person', name: site.owner },
   description: 'Home watch, concierge and estate services for vacant and second homes across Southern California.',
   url: site.url + '/',
+  logo: site.url + '/assets/og.png',
+  image: site.url + '/assets/og.png',
   telephone: site.phoneE164,
   email: site.email,
   priceRange: '$$$',
@@ -105,8 +108,11 @@ ${hreflang}
 <meta property="og:type" content="website"><meta property="og:site_name" content="${site.name}">
 <meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${canonical(path)}"><meta property="og:image" content="${site.url}/assets/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:locale" content="${lang === 'es' ? 'es_US' : 'en_US'}">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(description)}">
+<meta name="twitter:image" content="${site.url}/assets/og.png">
 <link rel="icon" href="${asset('favicon.svg')}" type="image/svg+xml">
 <link rel="apple-touch-icon" href="${asset('app-icon.svg')}">
 <link rel="preload" href="${asset('fonts/Manrope-800.woff2')}" as="font" type="font/woff2" crossorigin>
@@ -174,7 +180,15 @@ export function footer({ path, lang }) {
   const t = ui[lang];
   const svc = services.slice(0, 9).map((s) => `<li><a href="${link(s.slug)}">${esc(s.name)}</a></li>`).join('');
   const who = audiences.slice(0, 8).map((a) => `<li><a href="${link('for/' + a.slug)}">${esc(a.name)}</a></li>`).join('');
-  const areas = locations.slice(0, 9).map((l) => `<li><a href="${link('home-watch/' + l.slug)}">${esc(l.name)}</a></li>`).join('') + `<li><a href="${link('areas')}">${lang === 'es' ? 'Todas las zonas' : 'All areas'}</a></li>`;
+  const programs = [
+    ['pacific-palisades-rebuild-home-watch', lang === 'es' ? 'Reconstrucción en Palisades' : 'Palisades fire rebuild'],
+    ['malibu-second-home-watch', lang === 'es' ? 'Segundas casas en Malibu' : 'Malibu second homes'],
+    ['snowbird-home-watch', lang === 'es' ? 'Casas de temporada en el desierto' : 'Snowbird & desert homes'],
+    ['gated-community-home-watch', lang === 'es' ? 'Comunidades cerradas y HOA' : 'Gated communities & HOAs'],
+  ];
+  const areas = locations.slice(0, 9).map((l) => `<li><a href="${link('home-watch/' + l.slug)}">${esc(l.name)}</a></li>`).join('')
+    + `<li><a href="${link('areas')}">${lang === 'es' ? 'Todas las zonas' : 'All areas'}</a></li>`
+    + programs.map(([h, l]) => `<li><a href="${link(h)}">${l}</a></li>`).join('');
   const comp = t.company.map(([h, l]) => `<li><a href="${link(h)}">${l}</a></li>`).join('');
   const year = new Date().getFullYear();
   return `<footer class="ftr"><div class="wrap">

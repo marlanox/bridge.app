@@ -27,7 +27,7 @@ To add a page (for example a new neighborhood), add an entry to the data file an
 
 ## Hosting (free)
 
-Cloudflare Pages: connect the repo, set the build command to `cd homewatch/site && CLEAN=1 node build.mjs` and the output directory to `homewatch/site/dist`. Then connect the domain and change `site.url` in `src/config.mjs`.
+Netlify (production): this folder is the site. Build command `CLEAN=1 node build.mjs`, publish directory `dist`. See `netlify.toml`. The production branch is `claude/homewatch-site-branding-pkdiqw`.
 
 ## Turning on leads, portal and payments
 
@@ -35,11 +35,12 @@ Cloudflare Pages: connect the repo, set the build command to `cd homewatch/site 
 2. Create Stripe Payment Links for the three plans and paste the links into `site.stripe`.
 3. Add a Google Analytics ID in `site.gaId`.
 
-## Before launch: must be true or must be changed
+## Before you add a claim
 
-- **Insurance and bond**: the site says "Bonded & insured". Buy the policy first.
-- **Reviews**: the home page reviews are labeled samples. Replace them with real ones. Fake reviews are illegal under the FTC rule.
-- **License number**: put the agent's real DRE number in `site.dreLicense`. California requires it on real-estate advertising.
+- **Insurance and bond**: do not say bonded, insured, or certificate of insurance unless the owner confirms the policy.
+- **Reviews**: `src/data/reviews.mjs` is empty on purpose. Do not add sample reviews or star ratings.
+- **Staff**: do not call the team inspectors, and do not claim background checks or guard or security services.
+- **License number**: `site.dreLicense` stays blank until the owner confirms the real California DRE number. Do not publish a placeholder.
 - **Privacy and Terms**: these are drafts. Have an attorney review them.
 - **Referral fees** to attorneys and real-estate licensees: confirm with an attorney what each profession allows.
 - **LLC name**: update `site.legalName`.

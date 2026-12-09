@@ -2,7 +2,6 @@ import { site, plans, addons, offer } from './config.mjs';
 import { services } from './data/services.mjs';
 import { audiences } from './data/audiences.mjs';
 import { locations, regions, travelRule, travelRuleEs } from './data/locations.mjs';
-import { reviews } from './data/reviews.mjs';
 import { esc, makeLinker, leadForm, faqBlock, faqSchema } from './layout.mjs';
 import { sceneSvg, landSvg } from './scene.mjs';
 import { heroArt } from './heroart.mjs';
@@ -34,7 +33,7 @@ export const generalFaqs = {
     ['What if I need an extra visit?', 'Ask in the portal or call us. An extra visit on request is $99, for example after a storm warning or before guests arrive.'],
     ['Is mail included?', 'Flyers and packages are always removed so the house does not look empty. Full mail handling (collecting, scanning every envelope and forwarding) is a $49/mo add-on to any plan.'],
     ['How is this different from a property manager?', 'Property managers handle tenants and rent. We look after homes where no one is living, and we never take a percentage of rent.'],
-    ['Are you insured?', 'Yes. Mansionly is bonded and insured. We will send a certificate of insurance to you or your insurer.'],
+    ['Are you a security company?', 'No. We do not provide guards, patrols or alarm monitoring. We visit on a schedule, document what we see and coordinate the next step with you.'],
     ['Is there a long contract?', 'No. Plans are month to month. Cancel any time with 30 days’ notice.'],
     ['How do you keep my keys safe?', 'Keys are coded, never labeled with your address, and stored in a locked safe. Every key use is logged in your portal.'],
     ['Which areas do you cover?', 'All of Southern California: Los Angeles, the South Bay, Calabasas, Orange County, Montecito, Palm Springs and San Diego. Standard prices within 30 miles of our Santa Monica office; farther out we add a travel fee, quoted for your home.'],
@@ -44,7 +43,7 @@ export const generalFaqs = {
     ['¿Entran a mi casa?', 'Solo si usted quiere. Todos los planes empiezan por fuera. Cuando nos confíe una llave, agregamos revisiones interiores. Las llaves están codificadas y cada uso queda registrado.'],
     ['¿Y si necesito una visita extra?', 'Pídala en el portal o llámenos. Una visita extra cuesta $99, por ejemplo antes de una tormenta o de que lleguen invitados.'],
     ['¿El correo está incluido?', 'Siempre retiramos volantes y paquetes. El manejo completo del correo (recoger, escanear y reenviar) cuesta $49 al mes en cualquier plan.'],
-    ['¿Están asegurados?', 'Sí. Mansionly está afianzada y asegurada. Enviamos el certificado a usted o a su aseguradora.'],
+    ['¿Son una empresa de seguridad?', 'No. No ofrecemos guardias, patrullas ni monitoreo de alarmas. Visitamos en un horario, documentamos lo que vemos y coordinamos el siguiente paso con usted.'],
     ['¿Hay contrato a largo plazo?', 'No. Los planes son mes a mes. Puede cancelar con 30 días de aviso.'],
     ['¿Cómo protegen mis llaves?', 'Las llaves se codifican, nunca llevan su dirección y se guardan en una caja fuerte. Cada uso queda registrado.'],
     ['¿Hablan español?', 'Sí. Nuestro equipo trabaja en inglés y en español, y también nuestros informes.'],
@@ -71,16 +70,16 @@ const tIcons = [
 const T = {
   en: {
     title: 'Home Watch Los Angeles & Southern California | Mansionly',
-    description: 'White-glove home watch for empty and second homes in Los Angeles, Beverly Hills, Malibu and all of SoCal. Weekly visits, same-day photo reports.',
+    description: 'Home watch for empty and second homes in Los Angeles and Southern California. Weekly visits and a dated photo report the same day. From $189/mo.',
     eyebrow: 'White-glove home watch · Southern California',
-    h1: 'Your house can’t call you. We can.',
-    lead: 'An empty home cannot tell you about a broken window, a leak or someone moving in. We walk the property every week, photograph it and call you the minute something is wrong.',
-    chips: ['Bonded & insured', 'Background-checked inspectors', 'Photo proof of every visit', 'From $189/mo · no contract'],
-    tband: [['Bonded & insured', 'Certificate of insurance on request, sent to you or your insurer.'], ['White-glove, every visit', 'The same vetted inspector, in uniform, with gloves and shoe covers inside your home.'], ['Proof of every visit', 'Timestamped, location-tagged photos, the same day.'], ['Keys coded, never labeled', 'Kept in a safe, every use logged. Month to month, no markups.']],
+    h1: 'Home watch for empty and second homes in Los Angeles and Southern California.',
+    lead: 'Your house can’t call you. We can. An empty home cannot tell you about a broken window, a leak or someone moving in. We walk the property, photograph it and call you the minute something is wrong.',
+    chips: ['The same person every visit', 'Dated photo report', 'From $189/mo · month to month', 'English & Español'],
+    tband: [['The same person every visit', 'One home watcher learns your home, so changes stand out.'], ['White-glove, every visit', 'The same person, in uniform, with gloves and shoe covers inside your home.'], ['Proof of every visit', 'Timestamped, location-tagged photos, the same day.'], ['Keys coded, never labeled', 'Kept in a safe, every use logged. Month to month, no markups.']],
     cta1: 'Book a free walkthrough', cta2: 'See plans', scroll: 'Scroll',
-    logHead: ['Tuesday visit', '6:42 pm'],
-    log: [['6:42', 'Arrived · gate and front door'], ['6:45', 'Windows, side doors, garage'], ['6:49', 'Roof line, gutters, trees'], ['6:53', 'Pool, yard and irrigation'], ['6:56', 'Water meter: no flow'], ['6:58', 'Flyers and packages removed'], ['7:02', 'Report sent · 24 photos']],
-    logFoot: ['Your inspector', 'All clear'],
+    logHead: ['Example layout', 'Tuesday · 6:42 pm'],
+    log: [['6:42', 'Arrived · gate and front door'], ['6:45', 'Windows, side doors, garage'], ['6:49', 'Roof line, gutters, trees'], ['6:53', 'Pool, yard and irrigation'], ['6:56', 'Water meter: no flow'], ['6:58', 'Flyers and packages removed'], ['7:02', 'Dated photo report sent']],
+    logFoot: ['Your home watcher', 'All clear'],
     trust: [],
     inclEyebrow: 'Every visit includes', inclH: 'The whole property, from the outside. Every visit.',
     incl: [
@@ -99,25 +98,27 @@ const T = {
       ['$0', 'In city fines, if we see it first', 'Overgrown trees, dry brush and code notices bring fines. We spot them early and fix them before the city does.'],
     ],
     plansEyebrow: 'Plans', plansH: 'Choose how often we come.', plansP: 'Every plan starts outside: the whole property walked, photographed and reported the same day. Higher plans add interior checks once you trust us with a key. Mail, trees and city-code watch are separate, so you pay only for what you use.',
-    choose: 'Choose', mostChosen: 'Most chosen', perMonth: '/mo', addH: 'Add only what you need', compare: 'Build your plan and see the exact price',
+    choose: 'Choose', mostChosen: 'Every week', perMonth: '/mo', addH: 'Add only what you need', compare: 'Build your plan and see the exact price',
     trustEyebrow: 'Why owners trust us', trustH: 'You hand us the keys. Here is what you get in return.',
     trustList: [
-      ['Bonded & insured', 'A certificate of insurance on request, sent to you or your insurer.'],
-      ['Background-checked inspectors', 'Trained on our 34-point visit. The same person visits your home every time.'],
+      ['The same person every visit', 'One home watcher learns your home. The same route, every time.'],
+      ['A dated photo report', 'Timestamped, location-tagged photos in your portal the same day.'],
       ['Your keys, coded', 'Never labeled with your address, kept in a safe, every use logged.'],
-      ['Proof of every visit', 'Timestamped, location-tagged photos you can check yourself.'],
+      ['A written checklist', 'The same checkpoints outside, and inside once you give us a key.'],
       ['A real office', site.address.street + ', ' + site.address.city + '. Come and meet us.'],
       ['No long contract', 'Month to month. Cancel with 30 days’ notice.'],
       ['No markups', 'When a vendor is needed, you pay their price, with the receipt.'],
       ['English & Español', 'Our team and our reports, in both languages.'],
     ],
-    howEyebrow: 'How it works', howH: 'Up and running within a week.',
-    steps: [['Free walkthrough', 'We meet you or your representative at the home, or by video, and learn how it works.'], ['Keys and emergency plan', 'Keys are coded and stored. We agree what to do in an emergency and set the visit schedule.'], ['Visits begin', 'The same inspector, the same 34 checkpoints, a photo report the same day.'], ['Everything in one place', 'Reports, photos, requests and invoices in your private portal.']],
-    revEyebrow: 'Clients', revH: 'What our clients say.', sample: 'Sample review',
+    howEyebrow: 'How it works', howH: 'From the first call to the first report.',
+    steps: [['Free walkthrough', 'We meet you or your representative at the home, or by video, and learn how it works.'], ['Keys and emergency plan', 'Keys are coded and stored. We agree what to do in an emergency and set the visit schedule.'], ['Visits begin', 'The same person every visit, the same checklist, a dated photo report the same day.'], ['Everything in one place', 'Reports, photos, requests and invoices in your private portal.']],
+    visitEyebrow: 'Each visit', visitH: 'What happens on a visit.', visitP: 'The same person follows the same order, then sends a dated photo report.',
+    visit: [['Arrive', 'Your home watcher walks the property on the agreed day.'], ['Outside first', 'Doors, windows, gates, the roof line, the yard and the water meter.'], ['Inside, if you gave us a key', 'Taps, ceilings, HVAC and the fridge. Not until you ask.'], ['Report the same day', 'A dated photo report in your portal, with anything that changed called out.']],
+    reportEyebrow: 'Example layout', reportH: 'A dated photo report, after every visit.', reportP: 'This is an example of the layout. It is not a client report. There is no address and no name.',
     checkEyebrow: 'The full checklist', checkH: '34 checkpoints, every visit.', checkP: 'The same list every time, photographed every time. So when something changes, we notice.',
     portalEyebrow: 'Your private portal', portalH: 'Every visit, every photo. On your phone.', portalP: 'See your home’s full history, approve a vendor, request an extra visit or message us from anywhere. Your family, attorney or agent can get their own access.', portalCta: 'Preview the portal',
-    portalItems: [['Visit report · all clear', 'Tue, 7:02 pm', ''], ['24 photos added', 'Tue, 7:02 pm', ''], ['Branch over sidewalk', 'Trim booked for Fri', 'warn'], ['Extra visit requested', 'Sat, 10:00 am', '']],
-    offerP: 'Refer a friend and you both get one month free.', offerCta: 'Claim a founding spot', referral: 'How referrals work',
+    portalItems: [['Visit report · all clear', 'Example · same day', ''], ['Dated photos', 'Example layout', ''], ['Water meter · no flow', 'Example note', ''], ['Checklist complete', 'Example layout', '']],
+    offerP: 'Refer a friend and you both get one month free.', offerCta: 'Ask about the founding rate', referral: 'How referrals work',
     moreEyebrow: 'When you need more', moreH: 'One trusted team for everything else your home needs.', moreP: 'Most clients start with home watch. When they need more, the same people take care of it: vendors, arrivals, mail, preparing and selling the home, and acting on their behalf.', whoLabel: 'Who we work with',
     areasEyebrow: 'Where we work', areasH: 'All of Southern California.',
     faqEyebrow: 'Questions', faqH: 'Straight answers.', allFaq: 'All questions',
@@ -125,17 +126,17 @@ const T = {
   },
   es: {
     title: 'Vigilancia de casas en Los Ángeles | Mansionly',
-    description: 'Vigilancia de casas vacías en Los Ángeles, Beverly Hills y el Sur de California. Visitas semanales e informes con fotos. Desde $189/mes.',
+    description: 'Vigilancia de casas vacías y segundas residencias en Los Ángeles y el sur de California. Visitas e informe con fotos el mismo día. Desde $189/mes.',
     eyebrow: 'Vigilancia de casas de guante blanco · Sur de California',
-    h1: 'Su casa no puede llamarle. Nosotros sí.',
-    lead: 'Una casa vacía no puede avisarle de una ventana rota, una fuga o alguien que se mudó. Recorremos la propiedad cada semana, la fotografiamos y le llamamos en cuanto algo anda mal.',
-    chips: ['Afianzados y asegurados', 'Inspectores verificados', 'Prueba de cada visita', 'Desde $189/mes · sin contrato'],
-    tband: [['Afianzados y asegurados', 'Certificado de seguro a pedido, para usted o su aseguradora.'], ['Guante blanco en cada visita', 'El mismo inspector verificado, de uniforme, con guantes y cubrezapatos dentro de su casa.'], ['Prueba de cada visita', 'De 30 a 40 fotos con fecha, hora y ubicación, el mismo día.'], ['Llaves codificadas', 'En caja fuerte, cada uso registrado. Mes a mes, sin recargos.']],
+    h1: 'Vigilancia de casas vacías y segundas residencias en Los Ángeles y el sur de California.',
+    lead: 'Su casa no puede llamarle. Nosotros sí. Una casa vacía no puede avisarle de una ventana rota, una fuga o alguien que se mudó. Recorremos la propiedad, la fotografiamos y le llamamos en cuanto algo anda mal.',
+    chips: ['La misma persona en cada visita', 'Informe con fotos y fecha', 'Desde $189/mes · mes a mes', 'English & Español'],
+    tband: [['La misma persona en cada visita', 'Quien visita su casa la conoce y nota cualquier cambio.'], ['Guante blanco en cada visita', 'La misma persona, de uniforme, con guantes y cubrezapatos dentro de su casa.'], ['Prueba de cada visita', 'Fotos con fecha, hora y ubicación, el mismo día.'], ['Llaves codificadas', 'En caja fuerte, cada uso registrado. Mes a mes, sin recargos.']],
     cta1: 'Reserve una visita gratis', cta2: 'Ver planes', scroll: 'Desplace',
-    logHead: ['Visita del martes', '6:42 pm'],
-    log: [['6:42', 'Llegada · reja y puerta principal'], ['6:45', 'Ventanas, puertas laterales, garaje'], ['6:49', 'Techo, canaletas, árboles'], ['6:53', 'Piscina, jardín y riego'], ['6:56', 'Medidor de agua: sin flujo'], ['6:58', 'Volantes y paquetes retirados'], ['7:02', 'Informe enviado · 24 fotos']],
-    logFoot: ['Su inspector', 'Todo en orden'],
-    trust: ['Afianzados y asegurados', 'Informe con fotos el mismo día', 'Inspectores verificados', 'English & Español', 'Oficina en Santa Monica'],
+    logHead: ['Ejemplo de formato', 'Martes · 6:42 pm'],
+    log: [['6:42', 'Llegada · reja y puerta principal'], ['6:45', 'Ventanas, puertas laterales, garaje'], ['6:49', 'Techo, canaletas, árboles'], ['6:53', 'Piscina, jardín y riego'], ['6:56', 'Medidor de agua: sin flujo'], ['6:58', 'Volantes y paquetes retirados'], ['7:02', 'Informe con fecha enviado']],
+    logFoot: ['Quien visita su casa', 'Todo en orden'],
+    trust: ['La misma persona cada visita', 'Informe con fotos el mismo día', 'English & Español', 'Oficina en Santa Monica'],
     inclEyebrow: 'Cada visita incluye', inclH: 'Toda la propiedad, por fuera. En cada visita.',
     incl: [
       ['Recorrido por toda la propiedad', 'Cada puerta, ventana, reja y cerca, el techo, las canaletas, el jardín y la piscina. La misma ruta en cada visita.'],
@@ -153,25 +154,27 @@ const T = {
       ['$0', 'En multas, si lo vemos primero', 'Árboles, maleza y avisos de código traen multas. Los detectamos antes que la ciudad.'],
     ],
     plansEyebrow: 'Planes', plansH: 'Elija cada cuánto venimos.', plansP: 'Todos los planes empiezan por fuera: la propiedad recorrida, fotografiada e informada el mismo día. Los planes superiores agregan revisiones interiores cuando nos confía una llave. El correo y el control de árboles y código se pagan aparte.',
-    choose: 'Elegir', mostChosen: 'El más elegido', perMonth: '/mes', addH: 'Agregue solo lo que necesita', compare: 'Arme su plan y vea el precio exacto',
+    choose: 'Elegir', mostChosen: 'Cada semana', perMonth: '/mes', addH: 'Agregue solo lo que necesita', compare: 'Arme su plan y vea el precio exacto',
     trustEyebrow: 'Por qué confían en nosotros', trustH: 'Usted nos da las llaves. Esto es lo que recibe.',
     trustList: [
-      ['Afianzados y asegurados', 'Certificado de seguro a pedido.'],
-      ['Inspectores verificados', 'Capacitados en nuestra visita de 34 puntos. Siempre la misma persona.'],
+      ['La misma persona en cada visita', 'Quien visita su casa la conoce. La misma ruta, siempre.'],
+      ['Informe con fecha', 'Fotos con fecha, hora y ubicación en su portal el mismo día.'],
       ['Llaves codificadas', 'Nunca con su dirección, guardadas en caja fuerte.'],
-      ['Prueba de cada visita', 'Fotos con fecha, hora y ubicación.'],
+      ['Una lista escrita', 'Los mismos puntos por fuera, y por dentro cuando nos da una llave.'],
       ['Oficina real', site.address.street + ', ' + site.address.city + '.'],
       ['Sin contrato largo', 'Mes a mes. Cancele con 30 días de aviso.'],
       ['Sin recargos', 'Paga el precio del proveedor, con recibo.'],
       ['English & Español', 'Equipo e informes en ambos idiomas.'],
     ],
-    howEyebrow: 'Cómo funciona', howH: 'Listo en una semana.',
-    steps: [['Visita gratis', 'Nos reunimos en la casa, o por video, y aprendemos cómo funciona.'], ['Llaves y plan de emergencia', 'Codificamos las llaves y acordamos qué hacer en una emergencia.'], ['Comienzan las visitas', 'El mismo inspector, los mismos 34 puntos, informe el mismo día.'], ['Todo en un lugar', 'Informes, fotos, solicitudes y facturas en su portal.']],
-    revEyebrow: 'Clientes', revH: 'Lo que dicen nuestros clientes.', sample: 'Opinión de ejemplo',
+    howEyebrow: 'Cómo funciona', howH: 'De la primera llamada al primer informe.',
+    steps: [['Visita gratis', 'Nos reunimos en la casa, o por video, y aprendemos cómo funciona.'], ['Llaves y plan de emergencia', 'Codificamos las llaves y acordamos qué hacer en una emergencia.'], ['Comienzan las visitas', 'La misma persona, la misma lista, informe con fecha el mismo día.'], ['Todo en un lugar', 'Informes, fotos, solicitudes y facturas en su portal.']],
+    visitEyebrow: 'Cada visita', visitH: 'Qué ocurre en una visita.', visitP: 'La misma persona sigue el mismo orden y luego envía un informe con fotos y fecha.',
+    visit: [['Llegada', 'Quien visita su casa recorre la propiedad el día acordado.'], ['Primero por fuera', 'Puertas, ventanas, rejas, techo, jardín y el medidor de agua.'], ['Por dentro, si nos dio una llave', 'Llaves de agua, techos, aire y refrigerador. Solo cuando usted lo pide.'], ['Informe el mismo día', 'Un informe con fotos y fecha en su portal, con cualquier cambio señalado.']],
+    reportEyebrow: 'Ejemplo de formato', reportH: 'Un informe con fotos y fecha, después de cada visita.', reportP: 'Esto es un ejemplo del formato. No es el informe de un cliente. No hay dirección ni nombre.',
     checkEyebrow: 'La lista completa', checkH: '34 puntos en cada visita.', checkP: 'La misma lista cada vez, con fotos cada vez.',
     portalEyebrow: 'Su portal privado', portalH: 'Cada visita, cada foto. En su teléfono.', portalP: 'Vea el historial de su casa, apruebe un proveedor o pida una visita extra desde cualquier lugar.', portalCta: 'Ver el portal',
-    portalItems: [['Informe · todo en orden', 'Mar, 7:11 pm', ''], ['38 fotos agregadas', 'Mar, 7:11 pm', ''], ['Rama sobre la acera', 'Poda el viernes', 'warn'], ['Visita extra pedida', 'Sáb, 10:00 am', '']],
-    offerP: 'Recomiende a un amigo y ambos reciben un mes gratis.', offerCta: 'Reservar mi lugar', referral: 'Cómo funcionan las referencias',
+    portalItems: [['Informe · todo en orden', 'Ejemplo · el mismo día', ''], ['Fotos con fecha', 'Ejemplo de formato', ''], ['Medidor de agua · sin flujo', 'Nota de ejemplo', ''], ['Lista completa', 'Ejemplo de formato', '']],
+    offerP: 'Recomiende a un amigo y ambos reciben un mes gratis.', offerCta: 'Preguntar por la tarifa fundadora', referral: 'Cómo funcionan las referencias',
     moreEyebrow: 'Cuando necesite más', moreH: 'Un solo equipo de confianza para todo lo demás.', moreP: 'La mayoría empieza con la vigilancia. Cuando necesitan más, las mismas personas se encargan: proveedores, llegadas, correo, preparar y vender la casa.', whoLabel: 'Con quién trabajamos',
     areasEyebrow: 'Dónde trabajamos', areasH: 'Todo el Sur de California.',
     faqEyebrow: 'Preguntas', faqH: 'Respuestas directas.', allFaq: 'Todas las preguntas',
@@ -193,7 +196,7 @@ export function homePage(lang = 'en') {
   const addHtml = addons.filter((a) => ['inside', 'mail', 'code', 'visit', 'vendor', 'arrival'].includes(a.id)).map((a) => `<div><b>$${a.price}</b><span>${es ? a.es : a.name}</span><small>${a.unit === '/mo' ? (es ? 'al mes' : 'per month') : es ? 'por uso' : a.unit}</small></div>`).join('');
   const trustL = t.trustList.map(([h, p]) => `<div class="rv"><h3>${h}</h3><p>${p}</p></div>`).join('');
   const steps = t.steps.map(([h, p]) => `<li class="rv"><h3>${h}</h3><p class="muted">${p}</p></li>`).join('');
-  const revs = reviews.map((r) => `<figure class="rcard rv"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><blockquote>“${esc(es ? r.es : r.en)}”</blockquote><figcaption><span class="av" aria-hidden="true">${r.initials}</span><span><b>${esc(r.name)}</b><small>${esc(r.area)} · ${r.plan}</small></span></figcaption>${r.sample ? `<span class="sample">${t.sample}</span>` : ''}</figure>`).join('');
+  const visit = t.visit.map(([h, p]) => `<li class="rv"><h3>${h}</h3><p class="muted">${p}</p></li>`).join('');
   const checks = checkpoints[lang].map(([h, items]) => `<div class="rv"><h3>${h} <span>${items.length}</span></h3><ul>${items.map((i) => `<li>${i}</li>`).join('')}</ul></div>`).join('');
   const pItems = t.portalItems.map(([a, b, c]) => `<div class="item"><span class="dot ${c}"></span><span>${a}</span><small>${b}</small></div>`).join('');
   const more = services.filter((s) => s.slug !== 'home-watch').map((s) => `<a href="${link(s.slug)}">${esc(s.name)}</a>`).join('');
@@ -320,18 +323,39 @@ ${mixHtml}
 </div></section>
 
 <section class="sec stone"><div class="wrap">
+  <div class="sec-head"><span class="eyebrow">${t.visitEyebrow}</span><h2>${t.visitH}</h2><p class="lead">${t.visitP}</p></div>
+  <ol class="steps">${visit}</ol>
+</div></section>
+
+<section class="sec stone"><div class="wrap">
   <div class="sec-head"><span class="eyebrow">${t.checkEyebrow}</span><h2>${t.checkH}</h2><p class="lead">${t.checkP}</p></div>
   <div class="checks">${checks}</div>
 </div></section>
 
 <section class="sec stone"><div class="wrap portal">
   <div style="display:grid;gap:18px"><span class="eyebrow">${t.portalEyebrow}</span><h2>${t.portalH}</h2><p class="lead">${t.portalP}</p><p><a class="btn line arrow" href="${link('portal')}">${t.portalCta}</a></p></div>
-  <div class="device rv" aria-hidden="true"><div class="top"><span>${site.name} · Beverly Hills</span><span>Week 46</span></div><div class="photos"><span></span><span></span><span></span><span></span></div>${pItems}</div>
+  <div class="device rv" aria-hidden="true"><div class="top"><span>Example layout</span><span>${es ? 'No es un cliente' : 'Not a client home'}</span></div><div class="photos"><span></span><span></span><span></span><span></span></div>${pItems}</div>
 </div></section>
 
 <section class="sec"><div class="wrap">
-  <div class="sec-head"><span class="eyebrow">${t.revEyebrow}</span><h2>${t.revH}</h2></div>
-  <div class="rgrid">${revs}</div>
+  <div class="sec-head"><span class="eyebrow">${t.reportEyebrow}</span><h2>${t.reportH}</h2><p class="lead">${t.reportP}</p></div>
+  <article class="report">
+    <header>
+      <p class="example-tag">${es ? 'Ejemplo de formato · no es un informe de cliente' : 'Example layout · not a client report'}</p>
+      <h3>${es ? 'Informe de visita' : 'Visit report'}</h3>
+      <p class="muted">${es ? 'Fecha de ejemplo · martes, 6:42 pm · resultado: todo en orden' : 'Example date · Tuesday, 6:42 pm · result: all clear'}</p>
+    </header>
+    <ul class="rows">
+      ${(es
+        ? [['Reja y puertas', 'Revisado'], ['Ventanas y entradas laterales', 'Revisado'], ['Techo y canaletas', 'Revisado'], ['Medidor de agua', 'Sin flujo'], ['Jardín y riego', 'Revisado'], ['Volantes y paquetes', 'Retirados']]
+        : [['Front gate and doors', 'Checked'], ['Windows and side entries', 'Checked'], ['Roof line and gutters', 'Checked'], ['Water meter', 'No flow'], ['Yard and irrigation', 'Checked'], ['Flyers and packages', 'Removed']]
+      ).map(([a, b]) => `<li><span>${a}</span><b>${b}</b></li>`).join('')}
+    </ul>
+    <div class="phgrid">
+      ${(es ? ['Foto de ejemplo · reja', 'Foto de ejemplo · medidor', 'Foto de ejemplo · jardín'] : ['Example photo frame · front gate', 'Example photo frame · water meter', 'Example photo frame · yard']).map((c) => `<figure><div class="ph" role="img" aria-label="${esc(c)}"></div><figcaption>${c}</figcaption></figure>`).join('')}
+    </div>
+    <p class="note">${es ? 'Solo un ejemplo del formato. Un informe real usa fotos tomadas ese día en la propiedad, con fecha y hora en cada una. No mostramos una dirección ni un nombre de cliente.' : 'Example layout only. A real report uses photos taken that day at the property, with the date and time on each one. No address and no client name are shown here.'}</p>
+  </article>
 </div></section>
 
 <section class="sec tight dark"><div class="wrap offer">
@@ -344,6 +368,13 @@ ${divisionsHtml}
 <section class="sec"><div class="wrap">
   <div class="sec-head"><span class="eyebrow">${t.areasEyebrow}</span><h2>${t.areasH}</h2><p class="lead">${es ? travelRuleEs : travelRule}</p></div>
   <div class="regions">${areas}</div>
+  <p class="eyebrow" style="margin:36px 0 14px">${es ? 'También' : 'Also'}</p>
+  <div class="more-svcs">
+    <a href="${link('pacific-palisades-rebuild-home-watch')}">${es ? 'Reconstrucción en Pacific Palisades' : 'Pacific Palisades fire-rebuild watch'}</a>
+    <a href="${link('malibu-second-home-watch')}">${es ? 'Segundas casas en Malibu' : 'Malibu second-home watch'}</a>
+    <a href="${link('snowbird-home-watch')}">${es ? 'Casas de temporada en Palm Springs' : 'Snowbird & Palm Springs home watch'}</a>
+    <a href="${link('gated-community-home-watch')}">${es ? 'Comunidades cerradas y HOA' : 'Gated communities & HOAs'}</a>
+  </div>
 </div></section>
 
 <section class="sec paper rule"><div class="wrap split">
